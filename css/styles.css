@@ -744,3 +744,33 @@ a { color: var(--accent); }
     .page-scroll-view { aspect-ratio: 3 / 4; }   /* en móvil, una ventana más alta para recorrer la página */
     .iframe-slot[data-autoload] .browser-frame { min-height: 457px; }
 }
+
+/* ---------- Más proyectos (desplegable) ---------- */
+
+.more-projects > summary {
+    display: flex;
+    width: fit-content;
+    margin: 0 auto 3rem;
+    gap: 0.5rem;
+    align-items: center;
+    cursor: pointer;
+    list-style: none;
+}
+
+.more-projects > summary::-webkit-details-marker { display: none; }
+
+.more-projects > summary::after {
+    content: "";
+    width: 0.5em;
+    height: 0.5em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform var(--transition);
+}
+
+.more-projects[open] > summary::after { transform: translateY(25%) rotate(-135deg); }
+
+.more-count { color: var(--muted); font-weight: 400; }
+
+.more-projects > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
