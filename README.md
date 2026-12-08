@@ -1,4 +1,4 @@
-# Eloy — Webs para negocios
+# Eloy Digital — Webs y soluciones digitales para negocios
 
 Web de mi servicio freelance de creación y mantenimiento de webs para negocios y pymes, en Madrid o a distancia: qué hago, proyectos reales, cómo trabajo y contacto. Construida a mano con HTML, CSS y JavaScript, sin frameworks ni proceso de build: lo que hay en el repositorio es exactamente lo que se sirve.
 
@@ -23,7 +23,7 @@ El sitio se publica automáticamente con cada push:
    ```
 
 3. En *Settings → Pages*, selecciona como fuente la rama `main` (carpeta raíz).
-4. El portfolio queda publicado en `https://elorc4.github.io/Portfolio-2026/` y se actualiza solo con cada commit. Todas las rutas del sitio son relativas, por lo que funciona igual en la raíz de un dominio propio.
+4. El sitio se publica en **https://eloydigital.es/** (dominio propio, archivo `CNAME`; la dirección antigua `https://elorc4.github.io/Portfolio-2026/` redirige a él) y se actualiza solo con cada commit. Todas las rutas del sitio son relativas, por lo que funciona igual en la raíz de un dominio propio.
 
 ## Estructura
 
