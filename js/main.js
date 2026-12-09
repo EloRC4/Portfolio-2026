@@ -1,5 +1,5 @@
 // ============================================================
-// Eloy — Webs para negocios
+// Eloy Digital — Webs y soluciones digitales para negocios
 // Theme toggle, mobile nav, scroll-spy, typed effect, reveal
 // animations, project tabs and on-demand iframe embeds.
 // ============================================================

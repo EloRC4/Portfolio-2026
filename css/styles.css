@@ -774,3 +774,11 @@ a { color: var(--accent); }
 .more-count { color: var(--muted); font-weight: 400; }
 
 .more-projects > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Tarjeta ancha de servicios: otras soluciones digitales, con su llamada a la acción */
+.skill-card-wide {
+    grid-column: 1 / -1;
+    border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+}
+.skill-card-wide p { max-width: 70ch; }
+.skill-card-wide .btn { margin-top: 1.1rem; }
