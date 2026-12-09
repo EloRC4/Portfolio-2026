@@ -110,11 +110,20 @@ a { color: var(--accent); }
     letter-spacing: 0.2px;
 }
 
-.brand-mark {
-    color: var(--accent);
-    font-family: var(--font-mono);
-    margin-right: 2px;
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
 }
+
+.brand-logo {
+    display: block;
+    width: 30px;
+    height: 30px;
+    flex: none;
+}
+
+.brand-accent { color: var(--accent); }
 
 .nav-menu {
     display: flex;
