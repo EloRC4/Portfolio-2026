@@ -1,74 +1,89 @@
-/* Talleres Fórmula Tec — calculadora de ITV, estado de apertura, barra en móvil y año del pie.
-   Sin dependencias. Cada bloque es independiente: si una web no usa
-   alguna pieza, se borra su bloque y el resto sigue funcionando. */
+/* Web de taller completa: comportamiento común (herramientas/web-taller/main.js).
+   Sin dependencias. Cada bloque comprueba si su pieza está en la página; si no, no hace nada. */
+document.documentElement.classList.add('js');
+
+// Menú del móvil
+(() => {
+  const boton = document.querySelector('[data-menu-boton]');
+  const menu = document.getElementById('menu');
+  if (!boton || !menu) return;
+  const cerrar = () => { menu.classList.remove('abierto'); boton.setAttribute('aria-expanded', 'false'); };
+  boton.addEventListener('click', () => {
+    const abierto = menu.classList.toggle('abierto');
+    boton.setAttribute('aria-expanded', String(abierto));
+  });
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) cerrar(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrar(); });
+})();
+
+// Sombra en la cabecera al bajar
+(() => {
+  const cabecera = document.querySelector('.cabecera');
+  if (!cabecera) return;
+  const marcar = () => cabecera.classList.toggle('con-sombra', window.scrollY > 8);
+  marcar();
+  window.addEventListener('scroll', marcar, { passive: true });
+})();
 
 // «Abierto ahora / Cerrado», con la hora de Madrid aunque se mire desde fuera.
-// El horario sale del atributo data-horario: {"1": ["08:30-14:00", ...], ...}, 0 = domingo.
+// data-horario: {"1": ["08:00-14:00", "15:30-19:00"], ...}, 0 = domingo.
 (() => {
   const estado = document.querySelector('[data-estado]');
   if (!estado) return;
-
   let horario;
   try { horario = JSON.parse(estado.dataset.horario); } catch { return; }
-
-  const partes = Object.fromEntries(
-    new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-    }).formatToParts(new Date()).map((p) => [p.type, p.value])
-  );
-  const dias = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const partes = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).formatToParts(new Date()).map((p) => [p.type, p.value]));
+  const hoy = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(partes.weekday);
   const nombres = ['el domingo', 'el lunes', 'el martes', 'el miércoles', 'el jueves', 'el viernes', 'el sábado'];
-  const hoy = dias.indexOf(partes.weekday);
   const ahora = parseInt(partes.hour, 10) * 60 + parseInt(partes.minute, 10);
-  const minutos = (hhmm) => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
-  const legible = (hhmm) => hhmm.replace(/^0/, '');
-  const tramos = (dia) => (horario[dia] || []).map((t) => t.split('-'));
-
-  let texto = '';
-  let abierto = false;
+  const minutos = (t) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+  const legible = (t) => t.replace(/^0/, '');
+  const tramos = (d) => (horario[d] || []).map((t) => t.split('-'));
   const actual = tramos(hoy).find(([a, c]) => ahora >= minutos(a) && ahora < minutos(c));
+  let texto = '';
   if (actual) {
-    abierto = true;
     texto = `Abierto ahora, hasta las ${legible(actual[1])}`;
+    estado.classList.add('abierto');
   } else {
-    for (let i = 0; i < 7 && !texto; i++) {
+    for (let i = 0; i < 8 && !texto; i++) {
       const dia = (hoy + i) % 7;
-      const siguiente = tramos(dia).find(([a]) => i > 0 || minutos(a) > ahora);
-      if (!siguiente) continue;
-      const cuando = i === 0 ? 'hoy' : i === 1 ? 'mañana' : nombres[dia];
-      texto = `Cerrado. Abrimos ${cuando} a las ${legible(siguiente[0])}`;
+      const sig = tramos(dia).find(([a]) => i > 0 || minutos(a) > ahora);
+      if (sig) texto = `Cerrado. Abrimos ${i === 0 ? 'hoy' : i === 1 ? 'mañana' : nombres[dia]} a las ${legible(sig[0])}`;
     }
   }
-  if (!texto) return;
+  if (texto) { estado.textContent = texto; estado.hidden = false; }
+})();
 
-  estado.textContent = texto;
-  estado.classList.add(abierto ? 'estado--abierto' : 'estado--cerrado');
-  estado.hidden = false;
-
-  // Resaltar la fila de hoy en la tabla
-  document.querySelectorAll('.horario [data-dias]').forEach((fila) => {
-    if (fila.dataset.dias.split(',').map(Number).includes(hoy)) fila.classList.add('hoy');
+// Galería: la foto en grande, con flechas y teclado
+(() => {
+  const visor = document.querySelector('[data-visor]');
+  const botones = [...document.querySelectorAll('[data-foto]')];
+  if (!visor || !botones.length || typeof visor.showModal !== 'function') return;
+  const img = visor.querySelector('img');
+  const pie = visor.querySelector('p');
+  let i = 0;
+  const ver = (n) => {
+    i = (n + botones.length) % botones.length;
+    const b = botones[i];
+    img.src = b.dataset.foto;
+    img.alt = b.querySelector('img').alt;
+    pie.textContent = b.querySelector('figcaption')?.textContent || '';
+  };
+  botones.forEach((b, n) => b.addEventListener('click', () => { ver(n); visor.showModal(); }));
+  visor.querySelector('[data-cerrar]').addEventListener('click', () => visor.close());
+  visor.querySelector('[data-ant]').addEventListener('click', () => ver(i - 1));
+  visor.querySelector('[data-sig]').addEventListener('click', () => ver(i + 1));
+  visor.addEventListener('click', (e) => { if (e.target === visor) visor.close(); });
+  visor.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') ver(i - 1);
+    if (e.key === 'ArrowRight') ver(i + 1);
   });
-})();
-
-// Barra de acciones en móvil: aparece al dejar atrás la portada
-(() => {
-  const hero = document.querySelector('.portada');
-  if (!hero || !('IntersectionObserver' in window)) return;
-  new IntersectionObserver(([entrada]) => {
-    document.body.classList.toggle('barra-visible', !entrada.isIntersecting);
-  }).observe(hero);
-})();
-
-// Año del pie, para no tener que actualizarlo a mano cada enero
-(() => {
-  const anyo = new Date().getFullYear();
-  document.querySelectorAll('[data-anyo]').forEach((el) => { el.textContent = anyo; });
 })();
 
 // ¿Cuándo te toca la ITV? Turismos de uso particular: la primera a los 4 años de la
 // matriculación, luego cada 2 años hasta los 10 y, a partir de ahí, cada año.
-// Es una aproximación: la fecha exacta es la de la tarjeta ITV.
 (() => {
   const form = document.querySelector('[data-itv]');
   if (!form) return;
@@ -76,11 +91,9 @@
   const fecha = form.querySelector('[data-fecha]');
   const detalle = form.querySelector('[data-detalle]');
   const mes = new Intl.DateTimeFormat('es-ES', { month: 'long', year: 'numeric' });
-  // Años de la lista: del actual hacia atrás, con un año de hace 8 ya elegido
   const anyos = form.querySelector('[data-anyos]');
   const actual = new Date().getFullYear();
   for (let x = actual; x >= 1980; x--) anyos.add(new Option(String(x), String(x), false, x === actual - 8));
-
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const a = Number(form.anyo.value);
@@ -90,14 +103,13 @@
     const inicioMes = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
     const edades = [4, 6, 8, 10];
     for (let x = 11; x < 80; x++) edades.push(x);
-    const proxima = edades.map((anos) => new Date(a + anos, m - 1, 1)).find((d) => d >= inicioMes);
+    const proxima = edades.map((n) => new Date(a + n, m - 1, 1)).find((d) => d >= inicioMes);
     if (!proxima) return;
     const meses = (proxima.getFullYear() - hoy.getFullYear()) * 12 + (proxima.getMonth() - hoy.getMonth());
-    const anosCoche = proxima.getFullYear() - a;
     fecha.textContent = mes.format(proxima);
     detalle.textContent = meses <= 0
       ? 'Te toca este mes. Llámanos y te hacemos la pre-ITV estos días.'
-      : `Dentro de ${meses} ${meses === 1 ? 'mes' : 'meses'}, cuando el coche cumpla ${anosCoche} años. Te recomendamos la pre-ITV unas semanas antes.`;
+      : `Dentro de ${meses} ${meses === 1 ? 'mes' : 'meses'}, cuando el coche cumpla ${proxima.getFullYear() - a} años. Te recomendamos la pre-ITV unas semanas antes.`;
     resultado.classList.toggle('urgente', meses <= 1);
     resultado.hidden = false;
   });
@@ -115,14 +127,14 @@
     ev.preventDefault();
     const datos = new FormData(form);
     const lineas = [`Hola, soy ${datos.get('nombre').trim()}.`];
-    if (datos.get('coche').trim()) lineas.push(`Mi coche: ${datos.get('coche').trim()}.`);
+    const extra = datos.get('coche');
+    if (extra && extra.trim()) lineas.push(`${form.dataset.prefijo || 'Mi coche'}: ${extra.trim()}.`);
     lineas.push(datos.get('mensaje').trim());
     const texto = lineas.join('\n');
     const via = (ev.submitter && ev.submitter.dataset.via) || (form.dataset.whatsapp ? 'whatsapp' : 'correo');
-    const destino = via === 'whatsapp'
+    window.location.href = via === 'whatsapp'
       ? `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(texto)}`
-      : `mailto:${form.dataset.correo}?subject=${encodeURIComponent('Cita desde la web de ' + form.dataset.taller)}&body=${encodeURIComponent(texto)}`;
-    window.location.href = destino;
+      : `mailto:${form.dataset.correo}?subject=${encodeURIComponent((form.dataset.asunto || 'Cita') + ' desde la web de ' + form.dataset.taller)}&body=${encodeURIComponent(texto)}`;
   });
 })();
 
@@ -142,3 +154,6 @@
     });
   });
 })();
+
+// Año del pie
+document.querySelectorAll('[data-anyo]').forEach((el) => { el.textContent = new Date().getFullYear(); });
