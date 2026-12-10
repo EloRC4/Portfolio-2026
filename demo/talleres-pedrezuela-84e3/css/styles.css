@@ -285,28 +285,28 @@ body:has(.legal) .cabecera .tel { display: inline-flex; }
 }
 
 
-/* Talleres Pedrezuela: identidad propuesta. Un taller de pueblo al pie de la sierra: verde monte, ocre de piedra
-   y letra con carácter (Bricolage Grotesque). Detalle propio: el perfil de la sierra, que sube bajo la portada al cargar. */
+/* Talleres Pedrezuela: identidad a partir de su logo (el coche dibujado y «Talleres Pedrezuela S.L.» en azul) y del
+   rojo de su web actual, con letra de carácter (Bricolage Grotesque). Detalle propio: el perfil de la sierra, que sube bajo la portada al cargar. */
 @font-face { font-family: "Bricolage Grotesque"; src: url("../assets/fuentes/bricolage-grotesque-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 :root {
-  --fondo: #fbf9f4;
-  --superficie: #f0ebdf;
-  --tinta: #1c2a21;
-  --suave: #525e55;
-  --linea: #e2dccd;
-  --linea-fuerte: #bdb39c;
-  --marca: #264d36;
-  --ocre: #b8893e;
-  --accion: #264d36;
-  --accion-hover: #1b3a28;
-  --oscuro: #1c2a21;
-  --oscuro-tinta: #f0ebdf;
-  --oscuro-suave: #c4c9bd;
-  --pie-fondo: #16221a;
-  --barra-fondo: #16221a;
-  --aviso-fondo: #16221a;
-  --aviso-tinta: #c4c9bd;
-  --foco: #b8893e;
+  --fondo: #ffffff;
+  --superficie: #eef0f7;
+  --tinta: #141d40;
+  --suave: #4c5572;
+  --linea: #dde1ee;
+  --linea-fuerte: #b0b7cf;
+  --marca: #233a8c;
+  --rojo: #e2231a;
+  --accion: #233a8c;
+  --accion-hover: #1a2c6c;
+  --oscuro: #141d40;
+  --oscuro-tinta: #eef0f7;
+  --oscuro-suave: #c3c8da;
+  --pie-fondo: #0f1633;
+  --barra-fondo: #0f1633;
+  --aviso-fondo: #0f1633;
+  --aviso-tinta: #c3c8da;
+  --foco: #e2231a;
   --radio: 12px;
   --radio-foto: 18px;
   --fuente-titulos: "Bricolage Grotesque", system-ui, sans-serif;
@@ -320,7 +320,7 @@ body:has(.legal) .cabecera .tel { display: inline-flex; }
 .pedre { display: inline-flex; align-items: center; gap: .55rem; }
 .pedre__sierra { width: 2.4rem; height: auto; fill: var(--marca); }
 .pedre__texto { display: grid; line-height: 1; }
-.pedre__sub { font-size: .6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: .16em; color: var(--ocre); }
+.pedre__sub { font-size: .6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: .16em; color: var(--rojo); }
 .pedre__nombre { font-weight: 800; font-size: 1.4rem; color: var(--marca); letter-spacing: -.03em; }
 .pie .pedre__sierra { fill: #fff; } .pie .pedre__nombre { color: #fff; }
 
