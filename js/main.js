@@ -77,7 +77,10 @@ const FRASES = [
 const nodoTyped = document.getElementById("typed");
 const sinAnimaciones = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-if (sinAnimaciones) {
+// Solo la portada tiene el efecto de escritura; /agencias no
+if (!nodoTyped) {
+    // nada que teclear
+} else if (sinAnimaciones) {
     nodoTyped.textContent = FRASES[0];
 } else {
     let fraseIdx = 0;

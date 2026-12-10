@@ -1,0 +1,6 @@
+# Las demos y propuestas para clientes llevan noindex en cada página: no se bloquean
+# aquí para que los buscadores puedan leer ese noindex.
+User-agent: *
+Allow: /
+
+Sitemap: https://eloydigital.es/sitemap.xml

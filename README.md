@@ -8,6 +8,7 @@ Web de mi servicio freelance de creación y mantenimiento de webs para negocios 
 - Demos en vivo de los proyectos incrustadas bajo demanda (los sitios externos solo se cargan si el visitante lo pide).
 - Vídeo de demostración del panel de administración de Muebles C Palma grabado sobre la aplicación real.
 - Accesible: HTML semántico, navegación por teclado, `prefers-reduced-motion`, contraste cuidado.
+- Teléfono (699 99 59 91) en contacto y en el pie, y botón fijo de WhatsApp solo en el móvil. Las demos de clientes no lo llevan.
 - Sin dependencias: una sola petición de fuente tipográfica y cero JavaScript de terceros.
 
 ## Despliegue (GitHub Pages)
@@ -29,6 +30,10 @@ El sitio se publica automáticamente con cada push:
 
 ```
 ├── index.html          Página única del portfolio
+├── agencias/          Página de desarrollo en marca blanca para agencias (fuera del menú, en el sitemap)
+├── demo/              Demos privadas para talleres (noindex, sin enlazar, fuera del sitemap)
+├── sitemap.xml         Portada y /agencias/
+├── robots.txt          Sin bloqueos: las demos llevan noindex en cada página
 ├── css/styles.css      Sistema de diseño (tokens, temas, layout)
 ├── js/main.js          Tema, scroll-spy, animaciones, embeds
 ├── assets/             Imágenes de proyectos y certificaciones
