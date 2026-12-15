@@ -839,3 +839,24 @@ a { color: var(--accent); }
 .trabajo h3 { margin: 1rem 0 0.35rem; font-size: 1.15rem; }
 .trabajo p { margin: 0; color: var(--muted); line-height: 1.55; }
 .trabajo .chips { margin-top: 0.7rem; }
+
+/* ---------- Precios ---------- */
+
+.precios-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); max-width: 820px; }
+.precio-destacado { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.precio-cifra {
+    margin: 0 0 1rem;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text, inherit);
+    line-height: 1;
+}
+.skill-card p.precio-cifra { color: inherit; }
+.precio-lista {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: var(--muted);
+    line-height: 1.6;
+}
+.precio-lista li + li { margin-top: 0.35rem; }
+.precio-nota { margin: 1.2rem 0 0; max-width: 70ch; color: var(--muted); line-height: 1.6; }
